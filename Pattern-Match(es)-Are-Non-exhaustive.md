@@ -1,12 +1,10 @@
-# Pattern Match(es) Are Non-exhaustive
-
 TODO: short summary
 
-## Description
+# Description
 
 TODO
 
-## Glossary
+# Glossary
 
 TODO: add links
 
@@ -14,13 +12,13 @@ TODO: add links
 * Pattern Match
 * Exhaustive Pattern Match
 
-## Examples
+# Examples
 
-### Binary Tree Insertion (Non-exhaustive Guards)
+## Binary Tree Insertion (Non-exhaustive Guards)
 
 See https://github.com/haskell/error-messages/issues/20
 
-#### Code
+### Code
 
 ```haskell
 data Tree = Leaf | Node Int Tree Tree
@@ -34,7 +32,7 @@ insert n tree@(Node num lt rt)
                     | n == num = tree
 ```
 
-#### Message
+### Message
 
 ```
 Test.hs:5:1: warning: [-Wincomplete-patterns]
@@ -50,13 +48,13 @@ Test.hs:5:1: warning: [-Wincomplete-patterns]
   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^...
 ```
 
-#### Problem
+### Problem
 
 The underlying problem is that GHC cannot determine that the guards in the `_ (Node _ _ _)` case are exhaustive. The `<`, `>`, and `==` operators are not built into the language, so GHC knows relatively little about them. Additionally, these operators can be overloaded by the user and there is no official requirement that they must be exhaustive in this way.
 
-#### Solutions
+### Solutions
 
-##### Change the last guard to `otherwise`
+#### Change the last guard to `otherwise`
 
 ```haskell
 data Tree = Leaf | Node Int Tree Tree
@@ -72,7 +70,7 @@ insert n tree@(Node num lt rt)
 
 The `otherwise` variable is always equal to `True`, so GHC knows that the `otherwise` guard will always succeed and thus all cases are handled.
 
-##### Use the Compare Function
+#### Use the Compare Function
 
 ```haskell
 data Tree = Leaf | Node Int Tree Tree
