@@ -70,7 +70,7 @@ insert n tree@(Node num lt rt)
 
 The `otherwise` variable is always equal to `True`, so GHC knows that the `otherwise` guard will always succeed and thus all cases are handled.
 
-#### Use the Compare Function
+#### Use the `compare` Function
 
 ```haskell
 data Tree = Leaf | Node Int Tree Tree
