@@ -9,8 +9,8 @@ TODO
 TODO: add links
 
 * Pattern
-* Pattern Match
-* Exhaustive Pattern Match
+* Pattern *Match*
+* *Exhaustive* Pattern Match
 
 # Examples
 
